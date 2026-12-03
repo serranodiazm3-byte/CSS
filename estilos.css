@@ -1,233 +1,190 @@
 :root {
-  --color-primario: #ffdd00;
-  --color-secundario: #e9ecef;
-  --color-fondo: #fdfdfd;
-  --color-texto: #333333;
-  --color-titulo: #070707;
-  --color-descripcion: #000000;
-  --color-texto-secundario: #6c757d;
-  --color-superficie: #79a6f3;
-  --color-borde: #dee2e6;
-  --color-borde-secundario: #ced4da;
-  --color-fondo-footer: #343a40;
-  --color-enlace-principal: blue;
-  --color-enlace-secundario: green;
-  --color-enlace-footer: gray;
-  --color-acento: rgb(41, 38, 33);
-  --fuente-principal: "Roboto", sans-serif;
-  --espaciado-pequeno: 10px;
-  --espaciado-medio: 16px;
-  --espaciado-grande: 24px;
-  --espaciado-extra-grande: 40px;
+  --fondo: #f2f2f2;
+  --blanco: #ffffff;
+  --oscuro: #111827;
+  --texto: #222222;
+  --gris-texto: #555555;
+  --azul: #2563eb;
+  --azul-oscuro: #1d4ed8;
+  --borde: #cccccc;
+  --alto-header: 75px;
+  --ancho-menu: 240px;
+  --area-header: header;
+  --area-sidebar: sidebar;
+  --area-contenido: contenido;
+  --area-footer: footer;
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* 1. HERENCIA (Genética del navegador) */
+/* Base Mobile First: una sola columna */
 body {
-  font-family: var(--fuente-principal);
-  color: var(--color-texto);
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "sidebar"
+    "contenido"
+    "footer";
 }
 
-/* 2. ESTILOS DE TEXTO POR ZONAS Y ESTRUCTURA */
-h2 {
-  color: var(--color-titulo);
-}
-
-main section article p:nth-of-type(1) {
-  color: var(--color-descripcion);
-  font-size: 15px;
-  line-height: 1.5;
-  margin-bottom: var(--espaciado-pequeno);
-}
-
-main section article p:nth-of-type(2) {
-  color: var(--color-primario);
-  font-weight: bold;
-  margin-bottom: var(--espaciado-pequeno);
-}
-
-footer p {
-  color: var(--color-texto-secundario);
-}
-
-/* 3. AISLAMIENTO POR ZONAS (Selectores Combinados) */
-
-/* Enlaces del menú principal (Header) */
-header nav ul li a {
-  color: var(--color-enlace-principal);
-  background-color: var(--color-fondo);
-}
-
-/* Enlaces del menú secundario (Aside) */
-aside ul li a {
-  color: var(--color-enlace-secundario);
-  background-color: var(--color-fondo);
-}
-
-/* Enlaces del pie de página (Footer) */
-footer ul li a {
-  color: var(--color-enlace-footer);
-  background-color: var(--color-fondo);
-}
-
-/* 4. CONFLICTO DE AUTORIDAD (Cascada vs Especificidad)
-    */
-
-/* El ID tiene 100 puntos de peso y aplasta a la clase (10 puntos) */
-#btn-destacado {
-  color: var(--color-acento);
-}
-
-.btn-comprar {
-  color: var(--color-acento);
-}
-
-/* 5. MODELO DE CAJA Y ESPACIADO (Subactividad 2) */
-
-/* Contenedor principal de la sección para darle márgenes y centrado */
-main section {
-  max-width: 900px;
-  margin: var(--espaciado-grande) auto;
-  padding: var(--espaciado-medio);
-  background-color: var(--color-fondo);
-}
-
-main section article {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  padding: var(--espaciado-medio);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-}
-
-main section article img {
-  display: block;
-  width: 100%;
-  height: 200px;
-  object-fit: contain;
-  margin-bottom: var(--espaciado-medio);
-  border-radius: 6px;
-}
-
-/* Barra lateral */
-aside {
-  max-width: 900px;
-  margin: var(--espaciado-grande) auto;
-  padding: var(--espaciado-medio);
-  background-color: var(--color-secundario);
-  border: 1px solid var(--color-borde-secundario);
-}
-
-/* Pie de página */
-footer {
-  max-width: 900px;
-  margin: var(--espaciado-grande) auto;
-  padding: var(--espaciado-medio);
-  background-color: var(--color-fondo-footer);
-  color: var(--color-superficie);
-  text-align: center;
-}
-
-/* 6. MISIÓN DE APROPIACIÓN - MODELO DE CAJA Y BACKGROUNDS */
-
-/* Separar las supercajas principales con colores de fondo distintos */
 header {
-  background-color: var(--color-titulo);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: var(--color-superficie);
-  padding: var(--espaciado-extra-grande) var(--espaciado-medio);
+  grid-area: var(--area-header);
+  background: var(--oscuro);
+  min-height: var(--alto-header);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+}
+
+header nav {
+  width: 100%;
+}
+
+aside {
+  grid-area: var(--area-sidebar);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  margin: 16px;
+  padding: 14px;
 }
 
 main {
-  background-color: var(--color-fondo);
-  max-width: 900px;
-  margin: var(--espaciado-grande) auto;
-  padding: var(--espaciado-medio);
-}
-aside ul li a {
-  position: relative;
-  display: inline-block;
-  padding: 4px 8px;
-  text-decoration: none;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-  border-radius: 4px;
+  grid-area: var(--area-contenido);
+  padding: 16px;
+  min-width: 0;
 }
 
-/* Inyectar punto decorativo antes de cada enlace del aside */
-aside ul li a::before {
-  content: "• ";
-  color: var(--color-enlace-secundario);
+footer {
+  grid-area: var(--area-footer);
+  background: var(--oscuro);
+  color: var(--blanco);
+  padding: 14px;
+  text-align: center;
+}
+
+/* Menú de arriba y categorías apiladas en móvil */
+header nav ul,
+aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+header nav ul li a {
+  color: var(--blanco);
+  text-decoration: none;
+  display: block;
+  padding: 10px 18px;
+  font-size: 16px;
+}
+
+aside ul li a {
+  color: var(--texto);
+  text-decoration: none;
+  display: block;
+  padding: 6px 8px;
+  background: var(--fondo);
+}
+
+/* Tarjetas adaptables sin barra de scroll horizontal */
+main section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+main section article {
+  flex: 1 1 250px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+main section article img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--fondo);
+}
+
+main section article h2 {
+  font-size: 18px;
+  margin: 10px 0 6px;
+}
+
+main section article p {
+  font-size: 14px;
+  color: var(--gris-texto);
+  margin: 0 0 10px;
+}
+
+main section article .precio {
+  color: var(--texto);
   font-weight: bold;
 }
 
-/* Efecto hover al pasar el cursor */
-aside ul li a:hover {
-  background-color: var(--color-secundario);
-  color: var(--color-primario);
-}
-
-/* Accesibilidad con la tecla Tab (:focus) */
-aside ul li a:focus {
-  outline: 2px solid var(--color-enlace-secundario);
-  outline-offset: 2px;
-}
-
-/* Botones de compra - Retroalimentación táctil (:hover y :active) */
 .btn-comprar,
 #btn-destacado {
-  display: inline-block;
-  padding: var(--espaciado-pequeno) var(--espaciado-medio);
+  display: block;
+  text-align: center;
+  background: var(--azul);
+  color: var(--blanco);
   text-decoration: none;
-  border-radius: 4px;
-  transition:
-    background-color 0.2s ease,
-    transform 0.1s ease;
+  padding: 9px 12px;
 }
 
 .btn-comprar:hover,
 #btn-destacado:hover {
-  background-color: var(--color-primario);
-  color: var(--color-superficie);
+  background: var(--azul-oscuro);
 }
 
-/* Efecto de presión o hundimiento al hacer clic */
-.btn-comprar:active,
-#btn-destacado:active {
-  transform: scale(0.96);
+footer ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
 }
 
-/* Pseudoelementos ::before y ::after en los títulos de los productos */
-main section article h2 {
-  position: relative;
-  display: inline-block;
+footer ul li a {
+  color: #dddddd;
+  text-decoration: none;
 }
 
-main section article h2::before {
-  content: "---> ";
-  color: var(--color-secundario);
-}
+/* Breakpoint para pantallas desde 768px */
+@media (min-width: 768px) {
+  body {
+    grid-template-columns: var(--ancho-menu) 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "sidebar contenido"
+      "footer footer";
+  }
 
-main section article h2::after {
-  content: " <---";
-  color: var(--color-secundario);
-}
+  header nav ul {
+    flex-direction: row;
+    gap: 24px;
+  }
 
-article:hover {
-  background-color: var(--color-secundario);
-}
-
-main section {
-  background-color: red;
-}
-
-article{
-  back ground-color: var(--color-superficie);
+  aside {
+    margin: 16px 0 16px 16px;
+    align-self: start;
+  }
 }
